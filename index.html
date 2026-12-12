@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f3f1">
+<title>Una pregunta para ti ♡</title>
+<style>
+  :root {
+    --paper: #fbfaf8;
+    --ink: #171717;
+    --muted: #77716f;
+    --line: #d8d5d2;
+    --pink: #d8a6b1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 12% 15%, #e9e4e3 0 1px, transparent 2px),
+      radial-gradient(circle at 88% 78%, #e9e4e3 0 1px, transparent 2px),
+      #efedeb;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  button { font: inherit; }
+  .page {
+    width: min(760px, calc(100% - 24px));
+    margin: 22px auto;
+    padding: clamp(16px, 4vw, 34px);
+    background: var(--paper);
+    border: 1px solid #d5d1ce;
+    box-shadow: 0 8px 28px #00000012;
+    position: relative;
+    overflow: hidden;
+  }
+  .ornament {
+    text-align: center;
+    letter-spacing: .22em;
+    font-size: clamp(13px, 3vw, 20px);
+    margin: 0 0 18px;
+  }
+  .top-photo {
+    min-height: 190px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    border: 5px solid white;
+    outline: 1px solid #bcb7b4;
+    background: linear-gradient(135deg, #d8d5d5, #aaa5a8 48%, #e7e3e3);
+    filter: grayscale(1);
+  }
+  .top-photo::before, .top-photo::after {
+    content: "✦";
+    position: absolute;
+    color: #fff;
+    font-size: 24px;
+    z-index: 2;
+  }
+  .top-photo::before { left: 12%; top: 18%; }
+  .top-photo::after { right: 14%; bottom: 16%; }
+  .photo-placeholder {
+    text-align: center;
+    padding: 20px;
+    color: #fff;
+    text-shadow: 0 2px 5px #333;
+  }
+  .photo-placeholder strong {
+    display: block;
+    font: bold clamp(25px, 7vw, 42px) Georgia, serif;
+    letter-spacing: .12em;
+  }
+  .photo-placeholder span {
+    display: block;
+    margin-top: 8px;
+    font: 12px monospace;
+    letter-spacing: .15em;
+  }
+  .title-collage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 24px 0 18px;
+  }
+  .cutout {
+    display: inline-block;
+    padding: 4px 9px 7px;
+    background: #e4e1df;
+    box-shadow: 3px 4px 0 #aaa5a2;
+    font: bold clamp(27px, 7vw, 46px) Georgia, serif;
+    transform: rotate(-4deg);
+  }
+  .cutout:nth-child(2n) { background: #222; color: white; transform: rotate(3deg); }
+  .cutout:nth-child(3n) { transform: rotate(-2deg); }
+  .heart-doodle { font-size: 36px; margin-left: 5px; }
+  .ruled {
+    background: repeating-linear-gradient(
+      to bottom, transparent 0, transparent 32px, var(--line) 33px, transparent 34px
+    );
+    line-height: 34px;
+  }
+  .question {
+    max-width: 620px;
+    margin: 12px auto 18px;
+    padding: 6px 12px;
+    text-align: center;
+    font: bold clamp(19px, 4.5vw, 27px)/1.5 "Courier New", monospace;
+  }
+  .tiny-note {
+    text-align: center;
+    font: 13px "Courier New", monospace;
+    color: var(--muted);
+    margin: 10px 0 18px;
+  }
+  .buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    min-height: 88px;
+    padding: 10px 0;
+  }
+  .choice {
+    border: 2px solid var(--ink);
+    border-radius: 2px;
+    padding: 17px 34px;
+    font: bold 24px "Courier New", monospace;
+    cursor: pointer;
+    transition: font-size .22s ease, padding .22s ease, transform .22s ease;
+    box-shadow: 4px 4px 0 #000;
+  }
+  #btnSi { background: #222; color: white; }
+  #btnNo { background: #e8e5e3; color: #171717; }
+  .choice:focus-visible, .back:focus-visible {
+    outline: 3px solid var(--pink);
+    outline-offset: 4px;
+  }
+  .footer {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 18px;
+    letter-spacing: .3em;
+  }
+  .hidden { display: none !important; }
+
+  /* Carta */
+  .letter-heading {
+    text-align: center;
+    font: bold clamp(32px, 8vw, 54px) Georgia, serif;
+    letter-spacing: .08em;
+    margin: 10px 0 18px;
+  }
+  .letter-subtitle {
+    text-align: center;
+    font: 14px "Courier New", monospace;
+    margin: 0 0 20px;
+  }
+  .collage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    align-items: stretch;
+    margin: 16px 0 20px;
+  }
+  .photo-slot {
+    min-height: 190px;
+    border: 5px solid white;
+    outline: 1px solid #c9c4c1;
+    background: linear-gradient(145deg, #e6e3e1, #bcb8b7);
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+  }
+  .photo-slot img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1);
+    display: block;
+  }
+  .letter-copy {
+    padding: 4px 8px;
+    margin: 12px 0;
+    font: 16px/34px "Courier New", monospace;
+    min-height: 130px;
+    outline: none;
+    white-space: pre-wrap;
+  }
+  .letter-copy:focus { background-color: #fffdf8; }
+  .letter-copy:empty::before {
+    content: attr(data-placeholder);
+    color: #8d8783;
+  }
+  .letter-copy[contenteditable="true"] { cursor: text; }
+  .signoff {
+    text-align: center;
+    font: bold clamp(29px, 7vw, 46px) Georgia, serif;
+    margin: 20px 0 10px;
+  }
+  .back {
+    display: block;
+    margin: 22px auto 0;
+    padding: 10px 18px;
+    border: 1px solid #222;
+    background: transparent;
+    font: 14px "Courier New", monospace;
+    cursor: pointer;
+  }
+  .hint {
+    text-align: center;
+    color: #77716f;
+    font: 11px/1.5 "Courier New", monospace;
+    margin-top: 12px;
+  }
+  @media (max-width: 520px) {
+    .top-photo { min-height: 145px; }
+    .collage-grid { grid-template-columns: 1fr; }
+    .photo-slot { min-height: 190px; }
+    .choice { padding: 11px 19px; }
+  }
+</style>
+</head>
+<body>
+  <main class="page" id="questionPage">
+    <div class="ornament">◆ ───── ❧ ♡ ❧ ───── ✦ ───── ❧ ♡ ❧ ───── ◆</div>
+
+    <div class="top-photo" aria-label="Espacio decorativo para una imagen de Cirrus y Skylar">
+      <div class="photo-placeholder">
+        <strong>CIRRUS × SKYLAR</strong>
+        <span>♡ una pequeña pregunta para ti ♡</span>
+      </div>
+    </div>
+
+    <div class="title-collage" aria-label="My love">
+      <span class="cutout">my</span>
+      <span class="cutout">L</span>
+      <span class="cutout">O</span>
+      <span class="cutout">V</span>
+      <span class="cutout">E</span>
+      <span class="heart-doodle">♡</span>
+    </div>
+
+    <div class="ruled">
+      <h1 class="question" id="pregunta">¿Quieres intentar algo conmigo? &gt;w&lt; ♡</h1>
+    </div>
+    <p class="tiny-note" id="nota">— una pregunta hecha con mucho cariño —</p>
+
+    <div class="buttons">
+      <button class="choice" id="btnSi" type="button">Sí ♡</button>
+      <button class="choice" id="btnNo" type="button">No</button>
+    </div>
+
+    <div class="footer">──── ♡ ────</div>
+  </main>
+
+  <main class="page hidden" id="letterPage">
+    <div class="ornament">◆ ───── ❧ ♡ ❧ ───── ✦ ───── ❧ ♡ ❧ ───── ◆</div>
+    <div class="top-photo">
+      <div class="photo-placeholder">
+        <strong>CIRRUS &amp; SKYLAR</strong>
+        <span>our little page ♡</span>
+      </div>
+    </div>
+
+    <h1 class="letter-heading">MY LOVE ♡</h1>
+    <p class="letter-subtitle">✧ una carta para alguien especial ✧</p>
+
+    <!-- PRIMERA Y SEGUNDA IMAGEN -->
+    <div class="collage-grid">
+      <div class="photo-slot">
+        <img src="8300980e646750c9f98a5ff0bb30693e.jpg"
+             alt="Primera imagen de Cirrus y Skylar">
+      </div>
+      <div class="photo-slot">
+        <img src="9a935f1f71f45eb8be88730934fcf106.gif"
+             alt="GIF animado de Cirrus y Skylar">
+      </div>
+    </div>
+
+    <div class="ruled">
+      <div class="letter-copy" contenteditable="true" data-placeholder="—Ahh, en serio estoy haciendo esto. Oh, ¡hola! Posiblemente ya te he dicho de qué se trata todo esto, así que me gustaría que fuera algo especial. <3
+
+Sí, me gustas, y claro que estoy completamente seguro de que me gustas. ¿Por qué? Maldita pregunta. Es simple: cada día te pienso de una manera que ni siquiera te imaginas. Te deseo, y no, no de esa forma que probablemente estás pensando; te deseo así como la luna desea poder estar, aunque sea por un segundo, al lado del sol. Te deseo como un fruto que anhelo alcanzar, pero que parece estar fuera de mi alcance; te deseo como aquello que se convierte en un gusto imposible, en un pequeño anhelo que no se me permite tener.
+
+Tus ojos, tu maldita sonrisa, tu voz, tu cabello, tu maldito y estúpido ser... Todo eso es lo que me gusta. Me gustas tanto, pero tanto, que sería capaz de hundirme en un océano entero con tal de traerte algo bonito, algo que pudiera hacerte sonreír y que te recordara, aunque fuera un poquito, lo mucho que me importas. ¿Lo raro? Yo no sé nadar, pero aprendería a bucear si eso significara poder hacer algo bonito por ti.
+
+Mírame, incluso me puse a mirar tutoriales para aprender programación básica y hacer esto. =///= "></div>
+      
+    <!-- TERCERA IMAGEN -->
+    <div class="collage-grid">
+      <div class="ruled">
+        <div class="letter-copy" contenteditable="true" data-placeholder="— Escribe otro recuerdo, pensamiento o detalle bonito..."></div>
+      </div>
+      <div class="photo-slot">
+        <img src="86ba7693746b267db5037cd2c3f8d03f.jpg"
+             alt="Tercera imagen de Cirrus y Skylar">
+      </div>
+    </div>
+
+    <div class="ruled">
+      <div class="letter-copy" contenteditable="true" data-placeholder="—Me gustaría que me hicieras el honor de permitirme conocernos un poquito más, de poder explorar contigo todas estas emociones tan intensas y desbordantes que llevo dentro y que, de alguna manera, has conseguido despertar en mí. Quisiera descubrir contigo hasta dónde pueden llevarnos estos sentimientos, conocer cada pequeño rincón de lo que somos y permitirnos vivir esta bonita locura que, por alguna razón, me hace tan feliz.
+
+Soy un completo exagerado, lo sé, y tampoco espero ser alguien perfecto. No pretendo ser la persona que nunca se equivoca, sino alguien único para ti; alguien que, de vez en cuando, te haga dudar si realmente se fue a dormir o si, por el contrario, está planeando alguna tontería para robarte el almuerzo. >3< Jajsjs, ok, ya.
+
+Ahora, hablando en serio, te quiero muchísimo. Demasiado, quizás. Hay tantas maneras de intentar describir lo mucho que te deseo, lo mucho que me atraes y todo lo que despiertas en mí, pero siento que ninguna palabra es lo suficientemente grande, ni siquiera las más bonitas que conozco, para hacerle justicia a alguien tan valioso como tú. Es curioso, ¿sabes? A veces parece que el lenguaje entero se queda pequeño cuando intento hablar de ti. Y no porque no tenga nada que decir, sino porque siento demasiado como para encontrar las palabras adecuadas.
+
+Así que, cuando termines de leer todo esto, quiero que sepas que no pretendo que mis palabras se conviertan en una presión para ti. No quiero que sientas que tienes que corresponderme de alguna manera ni que debes tener una respuesta perfecta. Lo único que quisiera es preguntarte algo, con toda la sinceridad y los nervios que puedo reunir:
+
+¿Me permitirías comenzar este pequeño viaje contigo? ¿Podríamos darnos la oportunidad de conocernos más, de descubrir qué hay entre nosotros y de explorar, JUNTOS, todo aquello que quizá todavía no sabemos que podemos llegar a sentir?
+
+No sé qué nos espera más adelante, ni pretendo adelantarme a algo que todavía tenemos por descubrir. Pero sí sé que me hace mucha ilusión la posibilidad de descubrirlo a tu lado.
+
+Me harías la persona más feliz del fakin planeta. <3"></div>
+    </div>
+
+    <div class="signoff">TE QUIERO ♡</div>
+    <div class="footer">──── · · · ♥ · · · ────</div>
+    <button class="back" id="volver" type="button">↶ Volver a la pregunta</button>
+  </main>
+
+<script>
+  let tamano = 24;
+  let indice = 0;
+
+  const frases = [
+    "¿Estás seguro ònó?",
+    "Piénsalo bien =w=...",
+    "Mira que te conviene",
+    "¡Ándale, di que sí! >:(",
+    "Me vas a romper el corazón u_u",
+    "Ándaleeeeeeee",
+    "¿Ni un poquitiquin?",
+    "¿Poquitooooo?",
+    "Por fiiisss QwQ",
+    "¿Y si lo intentamos? ♡",
+    "Prometo poner una canción bonita",
+    "Una oportunidad, ¿sí? :3",
+    "Piénsalo con tu corazoncito",
+    "Bueno... aquí sigo esperando ♡",
+    "Última súplica dramática: porfaaaa"
+  ];
+
+  const btnSi = document.getElementById("btnSi");
+  const btnNo = document.getElementById("btnNo");
+
+  btnNo.addEventListener("click", () => {
+    tamano += 18;
+    btnSi.style.fontSize = tamano + "px";
+    btnSi.style.padding = (tamano * 0.75) + "px " +
+                          (tamano * 1.35) + "px";
+    btnNo.textContent = frases[indice];
+    indice = (indice + 1) % frases.length;
+  });
+
+  btnSi.addEventListener("click", () => {
+    document.getElementById("questionPage").classList.add("hidden");
+    document.getElementById("letterPage").classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  document.getElementById("volver").addEventListener("click", () => {
+    document.getElementById("letterPage").classList.add("hidden");
+    document.getElementById("questionPage").classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
+</body>
+</html>
